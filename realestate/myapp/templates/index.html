@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Property Site</title>
+  <style>
+    :root { --brand:#0ea5e9; --text:#0f172a; --muted:#475569; --bg:#f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:var(--bg); }
+    header { position: sticky; top:0; background:#fff; border-bottom:1px solid #e2e8f0; z-index:50; }
+    .wrap { max-width:1100px; margin:0 auto; padding:14px 18px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-weight:800; letter-spacing:.2px; }
+    .hero { background: linear-gradient(180deg, #e0f2fe 0%, #fff 100%); padding:58px 18px; }
+    .hero h1 { margin:0 0 8px; font-size:clamp(28px, 4vw, 42px); }
+    .hero p { margin:0; color:var(--muted); max-width:720px; }
+    .search { margin-top:18px; display:flex; gap:8px; flex-wrap: wrap; }
+    .search input, .search select { padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; min-width:180px; }
+    .search button { padding:10px 16px; border:0; border-radius:10px; background:var(--brand); color:#fff; cursor:pointer; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .card img { width:100%; height:160px; object-fit:cover; display:block; }
+    .card .p { padding:12px; }
+    .pill { display:inline-block; font-size:12px; background:#e2e8f0; padding:4px 8px; border-radius:999px; margin-right:6px; }
+    footer { margin-top:40px; padding:26px 18px; border-top:1px solid #e2e8f0; background:#fff; color:var(--muted); }
+    /* Floating chat button */
+    .chat-btn {
+      position: fixed; right:20px; bottom:20px; background:var(--brand); color:#fff;
+      border:0; border-radius:999px; padding:12px 16px; font-weight:600; cursor:pointer;
+      box-shadow:0 10px 20px rgba(14,165,233,.3);
+    }
+  </style>
+
+  <script type="text/javascript">
+  (function(w, d, x, id){
+    s=d.createElement('script');
+    s.src='https://realestate-property.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js';
+    s.async=1;
+    s.id=id;
+    d.getElementsByTagName('head')[0].appendChild(s);
+    w[x] =  w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
+  })(window, document, 'amazon_connect', '33469c85-1839-4deb-981c-ac4c64266cd9');
+  amazon_connect('styles', { iconType: 'CHAT_VOICE', openChat: { color: '#ffffff', backgroundColor: '#123456' }, closeChat: { color: '#ffffff', backgroundColor: '#123456'} });
+  amazon_connect('snippetId', 'QVFJREFIaEdEc0hWQU9TcWFkUjZBZVY0bDJ6cnBCUVdIZ0EyUC9OWkxRSmRQWGEzY0FHc05JRFBOQXZ1TGV1bjVPRUY4TTNLQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVmFqOUI2V3AvV0hKMXl2dUFnRVFnQ3Nwc1B5eUZvYjlYQWFmVDd6cSt1WWp2eEttQ1NzQ0Q2a0h1bEFZRzB5NVNpQWxmTEovNm9XeG9MekU6OjlVMkdMcFArdmxFSlFSQk5QTHRKeHdURU95MHNFbElDcGtwK1JpVHo3dFh6N2VlaWpUUWJIR3UvSkQ3bXpZTWRydTlhb3JRS0pueFVuY1R2VFJ2blJWM0xIV3ZqUXNLRTduTzVYZlYybXROSDRCaFdNeUkwQThEYjJCelErdkNxK2k1bmNaa1JQQzlYSTlzZFpOdDdVM3Z4VXYweFFvST0=');
+  amazon_connect('supportedMessagingContentTypes', [ 'text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response' ]);
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">PropertyHub</div>
+    <nav>
+      <a href="#listings" style="margin-right:14px; color:var(--muted); text-decoration:none;">Listings</a>
+      <a href="#contact" style="color:var(--muted); text-decoration:none;">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Find your next home</h1>
+    <p>Search houses, apartments, and commercial spaces across Pakistan. This is a simple demo page where you can plug in your chat widget.</p>
+    <div class="search">
+      <input type="text" placeholder="City or area (e.g., DHA, Karachi)" />
+      <select>
+        <option value="">Property Type</option>
+        <option>House</option>
+        <option>Apartment</option>
+        <option>Commercial</option>
+        <option>Plot</option>
+      </select>
+      <select>
+        <option value="">Bedrooms</option>
+        <option>1+</option><option>2+</option><option>3+</option><option>4+</option>
+      </select>
+      <button type="button" onclick="alert('Demo only — hook up your API!')">Search</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="listings" style="margin-top:26px;">
+  <h2 style="margin:0 0 12px;">Featured Listings</h2>
+  <div class="grid">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop" alt="House exterior">
+      <div class="p">
+        <div class="pill">DHA Phase 5</div><div class="pill">500 sq yd</div>
+        <h3 style="margin:10px 0 6px;">5 Bed Luxury House</h3>
+        <div style="color:var(--muted)">Karachi • PKR 8.5 Cr</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c52f?q=80&w=1200&auto=format&fit=crop" alt="Apartment interior">
+      <div class="p">
+        <div class="pill">Clifton Block 8</div><div class="pill">2200 sq ft</div>
+        <h3 style="margin:10px 0 6px;">3 Bed Sea-View Apartment</h3>
+        <div style="color:var(--muted)">Karachi • PKR 4.2 Cr</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1459535653751-d571815e906b?q=80&w=1200&auto=format&fit=crop" alt="Commercial shop">
+      <div class="p">
+        <div class="pill">Gulshan-e-Iqbal</div><div class="pill">600 sq ft</div>
+        <h3 style="margin:10px 0 6px;">Commercial Shop</h3>
+        <div style="color:var(--muted)">Karachi • PKR 2.0 Cr</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="contact" style="margin-top:30px;">
+  <h2 style="margin:0 0 12px;">Contact Us</h2>
+  <p class="muted">Have questions? Use the chat button or email hello@propertyhub.example</p>
+</section>
+
+<!-- Floating Chat Button -->
+<!--button class="chat-btn" id="openChatBtn">💬 Chat with us</button>
+
+<!- ===== Amazon Connect Chat Widget (PLACEHOLDER) =====
+     1) Replace the TODO values below with your Connect details.
+     2) If you haven’t enabled chat yet, you can leave this as-is for now.
+     Docs: Amazon Connect Chat widget / StartChatContact API
+-->
+<script>
+  // Load the Amazon Connect Chat widget script (hosted by AWS).
+  // If your Connect instance provides a widget URL, include it here instead.
+  (function loadConnectScript(){
+    var s=document.createElement('script');
+    // Default public CDN for widget — if you have a specific widget URL from Connect, use that.
+    s.src="https://d1g7v8he9k3wq6.cloudfront.net/amazon-connect-chat-interface.js"; 
+    s.async=true;
+    s.onload=initChatWidget;
+    document.head.appendChild(s);
+  })();
+
+  function initChatWidget(){
+    // TODO: Put your real Amazon Connect IDs here:
+    const CONNECT_REGION = "us-east-1";                 // e.g., us-east-1
+    const CONNECT_INSTANCE_ID = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+    const CONTACT_FLOW_ID = "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy";   // Your Chat contact flow ID
+    const API_GATEWAY_ENDPOINT = "https://your-api.execute-api.us-east-1.amazonaws.com/prod"; // If using StartChatContact via API GW (optional)
+
+    // Basic init (no API Gateway) — uses the embedded widget helper
+    // NOTE: You must enable chat for your Connect instance & contact flow.
+    window.connect = window.connect || {};
+    window.connect.ChatInterface = window.connect.ChatInterface || {};
+
+    // Floating button handler: open/initiate chat
+    document.getElementById('openChatBtn').addEventListener('click', function () {
+      if (!window.connect.ChatInterface.initiateChat) {
+        alert("Chat widget not ready yet. Check your Connect script/IDs.");
+        return;
+      }
+
+      window.connect.ChatInterface.initiateChat(
+        {
+          name: "Website Visitor",
+          region: CONNECT_REGION,
+          // If your instance alias is available, you can also use 'instanceAlias'
+          // instanceId is required when not using alias:
+          instanceId: CONNECT_INSTANCE_ID,
+          contactFlowId: CONTACT_FLOW_ID,
+
+          // Optional: pre-fill customer display name & custom attributes for routing
+          attributes: {
+            page: "Home",
+            intent: "Property Inquiry"
+          },
+
+          // Configure the UI modal
+          // You can embed into a div with: parentElementId: "amazon-connect-chat"
+          // Here we'll just use default modal popup:
+          headerConfig: {
+            isHTML: false,
+            text: "PropertyHub Support"
+          }
+        },
+        // Success / Failure callbacks
+        function success (chatSession) {
+          console.log("Chat started:", chatSession);
+        },
+        function failure (err) {
+          console.error("Chat failed to start:", err);
+          alert("Chat failed to start. Check your Connect IDs/Region and that Chat is enabled.");
+        }
+      );
+    });
+  }
+</script>
+
+<!-- Optional: a fixed container if you prefer embedding instead of modal -->
+<div id="amazon-connect-chat" style="display:none;"></div>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> PropertyHub — Demo site</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
